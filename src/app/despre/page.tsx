@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, HeartHandshake } from "lucide-react";
+import CertificationsGallery from "@/components/CertificationsGallery";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import Tilt3D from "@/components/Tilt3D";
@@ -133,34 +134,7 @@ export default function DesprePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {CERTIFICATIONS.map((cert, idx) => (
-              <Reveal key={cert.id} delayMs={idx * 75} className="h-full">
-                <Tilt3D maxTilt={8} className="h-full rounded-3xl">
-                  <article className="celestial-card group h-full overflow-hidden rounded-3xl p-3">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-[90px] rounded-b-2xl border border-[#E8C684]/25 bg-[#1B3362]">
-                      <Image
-                        src={cert.image}
-                        alt={`Certificare ${cert.title}`}
-                        fill
-                        loading="lazy"
-                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
-                        className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="depth-z-1 px-3 pt-4 pb-2">
-                      <h3 className="font-serif text-xl font-semibold text-[#FBF5E8]">
-                        {cert.title}
-                      </h3>
-                      <p className="mt-1 text-xs font-medium text-[#E8C684]">
-                        {cert.subtitle}
-                      </p>
-                    </div>
-                  </article>
-                </Tilt3D>
-              </Reveal>
-            ))}
-          </div>
+          <CertificationsGallery certifications={CERTIFICATIONS} />
 
           {/* Quality Guarantee */}
           <Reveal delayMs={80}>

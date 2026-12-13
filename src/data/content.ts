@@ -63,6 +63,8 @@ export interface CertificationItem {
   id: string;
   title: string;
   subtitle: string;
+  issuer: string;
+  date: string;
   image: string;
 }
 
@@ -354,37 +356,57 @@ export const CERTIFICATIONS: CertificationItem[] = [
     id: "natala",
     title: "Astrologie Natală",
     subtitle: "Interpretare & structură psihologică",
-    image: "/design-nou/foto/astrologie-natala-certificari.png",
+    issuer: "Școala de Științe Spirituale · Barbara Băcăuanu",
+    date: "01.07.2024",
+    image: "/certificates/natala.jpg",
   },
   {
     id: "karmica",
     title: "Astrologie Karmică",
     subtitle: "Noduri lunare & evoluția sufletului",
-    image: "/design-nou/foto/astrologie-karmica.png",
+    issuer: "Școala de Științe Spirituale · Barbara Băcăuanu",
+    date: "01.07.2024",
+    image: "/certificates/astrologie-karmica.jpg",
   },
   {
     id: "previzionala",
     title: "Astrologie Previzională",
     subtitle: "Tranzite, progresii & cicluri de timp",
-    image: "/design-nou/foto/astrologie-previzionala-certificari.png",
+    issuer: "Școala de Științe Spirituale · Barbara Băcăuanu",
+    date: "01.07.2024",
+    image: "/certificates/previzionala.jpg",
   },
   {
     id: "relationala",
     title: "Astrologie Relațională",
     subtitle: "Sinastrie & dinamica de cuplu",
-    image: "/design-nou/foto/astrologie-relationala.png",
+    issuer: "Școala de Științe Spirituale · Barbara Băcăuanu",
+    date: "01.07.2024",
+    image: "/certificates/relationala.jpg",
   },
   {
     id: "arhetipuri",
     title: "Arhetipuri și Linii de Destin",
     subtitle: "Psihologie analitică & simbolism",
-    image: "/design-nou/foto/astrologie-arhetipuri.png",
+    issuer: "Școala de Științe Spirituale · Barbara Băcăuanu",
+    date: "31.05.2024",
+    image: "/certificates/arhetipuri.jpg",
   },
   {
     id: "orara",
     title: "Astrologie Orară",
     subtitle: "Răspunsuri punctuale & decizii",
-    image: "/design-nou/foto/sistem-planetar.png",
+    issuer: "AstroAnima · Sanda Ionescu",
+    date: "25.05.2025",
+    image: "/certificates/orara.jpg",
+  },
+  {
+    id: "karmica-specializare",
+    title: "Ateliere de Specializare în Astrologie Karmică",
+    subtitle: "Aprofundare & practică karmică aplicată",
+    issuer: "AstroAnima · Sanda Ionescu",
+    date: "2026",
+    image: "/certificates/karmica-astroanima.jpg",
   },
 ];
 
