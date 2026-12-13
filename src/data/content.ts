@@ -408,6 +408,14 @@ export const CERTIFICATIONS: CertificationItem[] = [
     date: "2026",
     image: "/certificates/karmica-astroanima.jpg",
   },
+  {
+    id: "relationala-astroanima",
+    title: "Curs de Astrologie Relațională",
+    subtitle: "Compatibilitate, sinastrie & dinamici relaționale",
+    issuer: "AstroAnima · Sanda Ionescu",
+    date: "7 noiembrie",
+    image: "/certificates/relationala-astroanima.jpg",
+  },
 ];
 
 export const QUALITY_PILLARS: QualityPillar[] = [
