@@ -1,74 +1,121 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Mail, Facebook } from "lucide-react";
+import { ArrowRight, Facebook, Mail } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
+import Reveal from "@/components/Reveal";
+import MoonPhases from "@/components/MoonPhases";
+import Tilt3D from "@/components/Tilt3D";
+import { SITE, getWhatsAppUrl } from "@/data/site";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const whatsappUrl = getWhatsAppUrl();
 
   return (
-    <footer className="relative z-20 w-full px-6 py-8 md:py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 md:flex-row md:items-start">
-        {/* Brand / Logo */}
-        <div className="flex flex-col items-center md:items-start">
-          <Link href="#hero" className="mb-4 inline-block">
-            <Image
-              src="/design-nou/logo/logo-restilizat.png"
-              alt="SoulChart Logo"
-              width={160}
-              height={160}
-              className="object-contain"
-              style={{ filter: 'url(#remove-dark) contrast(1.1) brightness(1.1)' }}
-            />
-          </Link>
-          <p className="max-w-xs text-center text-sm leading-relaxed text-[var(--npul-gold)]/70 md:text-left">
-            Hărțile astrologice sunt instrumente pentru a ajunge la tine, cu claritate și iubire.
-          </p>
-        </div>
+    <footer className="relative px-5 pt-16 pb-10 md:px-8">
+      <div className="mx-auto max-w-6xl">
+        {/* Final conversion banner with filigree frame */}
+        <Reveal>
+          <Tilt3D maxTilt={5} className="mb-14 rounded-3xl">
+            <div className="celestial-card filigree-frame flex flex-col items-center justify-between gap-6 rounded-3xl p-8 text-center md:flex-row md:p-11 md:text-left">
+              <div className="depth-z-1 max-w-xl">
+                <p className="text-xs font-semibold tracking-[0.22em] text-[#6FE3D0] uppercase">
+                  Pregătit(ă) pentru claritate?
+                </p>
+                <h2 className="mt-2 font-serif text-3xl font-semibold text-[#FBF5E8] sm:text-4xl">
+                  Hai să descifrăm harta sufletului tău
+                </h2>
+                <p className="mt-2 text-sm text-[#CDD9F0] sm:text-base">
+                  Ședințe personalizate de {SITE.contact.sessionDuration},{" "}
+                  {SITE.contact.sessionFormat.toLowerCase()}.
+                </p>
+              </div>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="depth-z-2 btn-3d-gold btn-sheen group inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold md:text-base"
+              >
+                Programează pe WhatsApp
+                <ArrowRight
+                  size={17}
+                  className="transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          </Tilt3D>
+        </Reveal>
 
-        {/* Links */}
-        <div className="flex flex-col items-center md:items-start">
-          <h4 className="mb-3 font-serif text-lg text-[var(--npul-gold)]">Navigare</h4>
-          <nav className="flex flex-col items-center gap-2 text-sm text-[var(--npul-gold)]/80 md:items-start">
-            <Link href="#hero" className="transition-colors hover:text-[var(--npul-accent)]">Acasă</Link>
-            <Link href="#specializari" className="transition-colors hover:text-[var(--npul-accent)]">Harti ale Sufletului</Link>
-            <Link href="#metoda" className="transition-colors hover:text-[var(--npul-accent)]">Metoda Mea</Link>
-          </nav>
-        </div>
+        <MoonPhases className="mb-12" />
 
-        {/* Contact/Socials */}
-        <div className="flex flex-col items-center md:items-start">
-          <h4 className="mb-3 font-serif text-lg text-[var(--npul-gold)]">Conectare</h4>
-          <div className="flex gap-4 mb-3">
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=ghermac_marilena@yahoo.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Deschide Gmail pentru a trimite mesaj"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(255,255,255,0.05)] text-[var(--npul-gold)] hover:bg-[var(--npul-accent)]/20 hover:text-[var(--npul-accent)] transition-all"
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+          <div className="flex flex-col items-center text-center md:items-start md:text-left">
+            <Link href="/" aria-label={`${SITE.brand} – Acasă`}>
+              <BrandLogo size="lg" />
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#CDD9F0]">
+              Hărțile astrologice sunt instrumente pentru a ajunge la tine, cu
+              claritate, empatie și iubire.
+            </p>
+          </div>
+
+          <div className="flex flex-col items-center md:items-start">
+            <h3 className="font-serif text-xl font-semibold text-[#E8C684]">
+              Pagini
+            </h3>
+            <nav
+              aria-label="Navigare subsol"
+              className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 text-sm text-[#CDD9F0]"
             >
-              <Mail size={20} />
-            </a>
+              {SITE.navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="transition-colors hover:text-[#E8C684]"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          <div className="flex flex-col items-center md:items-start">
+            <h3 className="font-serif text-xl font-semibold text-[#E8C684]">
+              Conectare
+            </h3>
+            <div className="mt-4 flex gap-3">
+              <a
+                href={`mailto:${SITE.contact.email}`}
+                aria-label="Trimite un email"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8C684]/30 bg-[#213B6E]/70 text-[#E8C684] transition-all hover:border-[#E8C684] hover:bg-[#E8C684] hover:text-[#132342]"
+              >
+                <Mail size={18} aria-hidden="true" />
+              </a>
+              <a
+                href={SITE.contact.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Vizitează pagina de Facebook SoulChart"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8C684]/30 bg-[#213B6E]/70 text-[#E8C684] transition-all hover:border-[#E8C684] hover:bg-[#E8C684] hover:text-[#132342]"
+              >
+                <Facebook size={18} aria-hidden="true" />
+              </a>
+            </div>
             <a
-              href="https://www.facebook.com/profile.php?id=61576429971094"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Vizitează pagina de Facebook"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(255,255,255,0.05)] text-[var(--npul-gold)] hover:bg-[var(--npul-accent)]/20 hover:text-[var(--npul-accent)] transition-all"
+              href={`mailto:${SITE.contact.email}`}
+              className="mt-3 text-sm text-[#CDD9F0] transition-colors hover:text-[#E8C684]"
             >
-              <Facebook size={20} />
+              {SITE.contact.email}
             </a>
           </div>
-          <a 
-            href="mailto:ghermac_marilena@yahoo.com" 
-            className="text-[13px] text-[var(--npul-gold)]/60 hover:text-[var(--npul-accent)] transition-colors"
-          >
-            ghermac_marilena@yahoo.com
-          </a>
         </div>
-      </div>
 
-      <div className="mx-auto mt-8 max-w-6xl border-t border-[rgba(255,255,255,0.05)] pt-6 text-center text-xs text-[#ededed]/40">
-        <p>&copy; {currentYear} SoulChart - Astrologie Integrativă. Toate drepturile rezervate.</p>
+        <div className="mt-12 border-t border-[#E8C684]/15 pt-6 text-center text-xs text-[#CDD9F0]/75">
+          <p>
+            &copy; {currentYear} {SITE.brand} – {SITE.tagline}. Toate drepturile
+            rezervate.
+          </p>
+        </div>
       </div>
     </footer>
   );
