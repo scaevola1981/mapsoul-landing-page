@@ -112,7 +112,7 @@ export const SERVICES: ServiceItem[] = [
     highlights: [
       "Punctele tale forte, resursele și talentele native",
       "Dinamica emoțională și modul în care te raportezi la relații",
-      "Direcția vocațională și ariile în care te împlinești autentic",
+      "Direcția evolutivă – ceea ce avem de integrat, dezvoltat și transformat pe parcursul existenței.",
     ],
     quote:
       "Cine privește în afară, visează; cine privește înăuntru, se trezește.",
