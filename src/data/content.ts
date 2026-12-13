@@ -108,7 +108,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "La naștere, poziția planetelor formează o configurație unică: harta natală. Ea nu stabilește destinul, ci arată potențialul, tiparele vieții și ne ajută să privim experiențele cu mai multă conștientizare.",
     idealFor:
-      "Prima ta ședință de astrologie, autocunoaștere profundă, vocație, relații și clarificarea tiparelor personale.",
+      "Prima ta ședință de astrologie, autocunoaștere profundă, direcția evolutivă, relații și clarificarea tiparelor personale.",
     highlights: [
       "Punctele tale forte, resursele și talentele native",
       "Dinamica emoțională și modul în care te raportezi la relații",
